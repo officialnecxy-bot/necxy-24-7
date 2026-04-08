@@ -1,4 +1,7 @@
-import random, requests, time, threading
+import random
+import requests
+import time
+import threading
 from flask import Flask
 
 # [IDENTITY]
@@ -8,8 +11,10 @@ OWNER_USER = 'i_necxy'
 OWNER_NAME = '𝗡 𝗘 𝗖 𝗫 𝗬'
 
 app = Flask(__name__)
+
 @app.route('/')
-def home(): return "NECXY 24/7 SYSTEM ONLINE"
+def home():
+    return "NECXY 24/7 SYSTEM ONLINE"
 
 def start_hunt():
     prefixes = ['484718', '414720', '511669', '484734', '414740', '414794', '400971', '431307', '511657']
@@ -18,10 +23,13 @@ def start_hunt():
         try:
             r = requests.get(f"https://lookup.binlist.net/{target}", timeout=5).json()
             if r.get('type', '').upper() == "PREPAID":
-                text = f"👑 <b><u>𝗡𝗘𝗖𝗫𝗬 𝗘𝗟𝗜𝗧𝗘 𝗛𝗜𝗧</u></b>\n\n💎 <b>𝐁𝐈𝐍:</b> <code>{target}</code>\n👤 <b>𝐎𝐰𝐧𝐞𝐫:</b> <a href='https://t.me/{OWNER_USER}'>{OWNER_NAME}</a>\n━━━━━━━━━━━━━━━━━\n🏛 <b>𝐁𝐚𝐧𝐤:</b> <code>{r.get('bank', {}).get('name', 'PRIVATE')}</code>\n📊 <b>𝐋𝐞𝐯𝐞𝐥:</b> <code>{r.get('level', 'NON-VBV')}</code>\n🌍 <b>𝐂𝐨𝐮𝐧𝐭𝐫𝐲:</b> <code>{r.get('country', {}).get('name', 'Unknown')}</code>\n━━━━━━━━━━━━━━━━━\n🛰 <b>𝐒𝐭𝐚𝐭𝐮𝐬:</b> 🟢 𝟮𝟰/𝟳 𝗖𝗟𝗢𝗨𝗗 𝗟𝗜𝗩𝗘"
-                requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json={"chat_id": OWNER_ID, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True})
+                # [PREMIUM CLEAN FORMAT]
+                text = f"🔥 <b><u>𝗡𝗘𝗖𝗫𝗬 𝗘𝗟𝗜𝗧𝗘 𝗛𝗜𝗧</u></b> 🔥\n\n💎 <b>𝐁𝐈𝐍:</b> <code>{target}</code>\n👤 <b>𝐎𝐰𝐧𝐞𝐫:</b> <a href='https://t.me/{OWNER_USER}'>{OWNER_NAME}</a>\n━━━━━━━━━━━━━━━━━━\n🏛 <b>𝐁𝐚𝐧𝐤:</b> <code>{r.get('bank', {}).get('name', 'PRIVATE ISSUER')}</code>\n📊 <b>𝐋𝐞𝐯𝐞𝐥:</b> <code>{r.get('level', 'NON-VBV')}</code>\n🌍 <b>𝐂𝐨𝐮𝐧𝐭𝐫𝐲:</b> <code>{r.get('country', {}).get('name', 'UNKNOWN')}</code>\n━━━━━━━━━━━━━━━━━━\n🛰 <b>𝐒𝐭𝐚𝐭𝐮𝐬:</b> 🟢 𝗪𝗢𝗥𝗞𝗜𝗡𝗚 𝗚𝗘𝗡 (𝟮𝟰/𝟳)"
+                requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", 
+                             json={"chat_id": OWNER_ID, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True})
             time.sleep(2)
-        except: time.sleep(5)
+        except:
+            time.sleep(5)
 
 if __name__ == "__main__":
     threading.Thread(target=start_hunt).start()
